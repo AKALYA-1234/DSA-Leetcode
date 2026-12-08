@@ -4,21 +4,21 @@ class Solution {
         int b=word2.length();
         int i=0;
         int j=0;
-        String s=new String();
+        StringBuilder s=new StringBuilder();
         while(a!=0&&b!=0){
-            s+=word1.charAt(i++);
+            s.append(word1.charAt(i++));
             a--;
-            s+=word2.charAt(j++);
+            s.append(word2.charAt(j++));
             b--;
         }
         while(a!=0){
-            s+=word1.charAt(i++);
+            s.append(word1.charAt(i++));
             a--;
         }
         while(b!=0){
-            s+=word2.charAt(j++);
+            s.append(word2.charAt(j++));
             b--;
         }
-        return s;
+        return new String(s);
     }
 }
