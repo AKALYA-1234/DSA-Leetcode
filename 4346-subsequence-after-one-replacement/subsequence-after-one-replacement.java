@@ -6,7 +6,6 @@ class Solution {
         int[] left = new int[n + 1];
         int[] right = new int[n + 1];
 
-        // Match prefixes of s from left to right
         int j = 0;
 
         for (int i = 0; i < n; i++) {
@@ -22,7 +21,6 @@ class Solution {
             }
         }
 
-        // Match suffixes of s from right to left
         j = m - 1;
         right[n] = m;
 
@@ -39,12 +37,10 @@ class Solution {
             }
         }
 
-        // Already a subsequence
         if (left[n] <= m) {
             return true;
         }
 
-        // Try replacing each character of s once
         for (int i = 0; i < n; i++) {
             if (left[i] <= m && right[i + 1] >= 0
                     && left[i] < right[i + 1]) {
