@@ -1,6 +1,4 @@
 select *,
-      case 
-        when x+y>z and y+z>x and x+z>y then 'Yes'  
-                 else 'No' 
-        END as triangle 
+      (case when x+y>z and x+z>y and y+z>x then "Yes" else "No" end)
+      as triangle 
 from Triangle;
