@@ -1,9 +1,9 @@
 class Solution {
-    boolean is_palindrome(String s){
+    boolean isPalindrome(String s){
         int n=s.length();
         int left=0;
         int right=n-1;
-        while(left<=right){
+        while(left<right){
             if(s.charAt(left)!=s.charAt(right)){
                 return false;
             }
@@ -14,20 +14,18 @@ class Solution {
     }
     public String longestPalindrome(String s) {
         int n=s.length();
-        String sub="";
-        String maxword="";
-        int max=0;
+        int maxlen=1,index=0;
+        String maxsub="";
         for(int i=0;i<n;i++){
-            for(int j=i;j<n;j++){
-                sub=s.substring(i,j+1);
-                if(is_palindrome(sub)){
-                    if(sub.length()>max){
-                        max=sub.length();
-                        maxword=sub;
-                    }
+            for(int j=i+1;j<n;j++){
+                String sub=s.substring(i,j+1);
+                if(isPalindrome(sub)&&sub.length()>maxlen){
+                    maxsub=sub;
+                    maxlen=sub.length();
+                    index=i;
                 }
             }
         }
-        return maxword;
+        return s.substring(index,index+maxlen);
     }
 }
