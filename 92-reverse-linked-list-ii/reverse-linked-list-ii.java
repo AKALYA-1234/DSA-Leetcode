@@ -10,27 +10,26 @@
  */
 class Solution {
     public ListNode reverseBetween(ListNode head, int left, int right) {
-        ArrayList<Integer> list=new ArrayList<>();
-        ListNode curr=head;
-        while(curr!=null){
-            list.add(curr.val);
-            curr=curr.next;
+        ListNode dummy=new ListNode(0);
+        dummy.next=head;
+        if(left==right){
+            return head;
         }
-        int i=left-1;
-        int j=right-1;
-        while(i<j){
-            int temp=list.get(i);
-            list.set(i,list.get(j));
-            list.set(j,temp);
-            i++;
-            j--;
+        ListNode prevLeft=dummy;
+         for(int i=1;i<left;i++){
+            prevLeft=prevLeft.next;
+         }
+        ListNode curr=prevLeft.next;
+        ListNode prev=null;
+        for(int i=left;i<=right;i++){
+            ListNode next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr=next;
         }
-        curr=head;
-        int k=0;
-        while(curr!=null){
-            curr.val=list.get(k++);
-            curr=curr.next;
-        }
-        return head;
+        ListNode nextRight=prevLeft.next;
+        prevLeft.next=prev;
+        nextRight.next=curr;
+        return dummy.next;
     }
 }
