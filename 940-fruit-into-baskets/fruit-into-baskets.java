@@ -1,17 +1,15 @@
 class Solution {
     public int totalFruit(int[] fruits) {
         int n=fruits.length;
-        HashMap<Integer,Integer> mp=new HashMap<>();
-        int ans=0;
         int left=0;
+        int ans=0;
+        HashMap<Integer,Integer> mp=new HashMap<>();
         for(int right=0;right<n;right++){
-            int curr=fruits[right];
-            mp.put(curr,mp.getOrDefault(curr,0)+1);
+            mp.put(fruits[right],mp.getOrDefault(fruits[right],0)+1);
             while(mp.size()>2){
-                int prev=fruits[left];
-                mp.put(prev,mp.getOrDefault(prev,0)-1);
-                if(mp.get(prev)==0){
-                    mp.remove(prev);
+                mp.put(fruits[left],mp.get(fruits[left])-1);
+                if(mp.get(fruits[left])==0){
+                    mp.remove(fruits[left]);
                 }
                 left++;
             }
